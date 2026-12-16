@@ -3,6 +3,9 @@ import json, sqlite3, os
 from pathlib import Path
 from datetime import datetime, timezone
 from .motor import processar
+from .experiencia import rede_local, argumentos, comando_rede
+NAMESPACE="criador-marketing"
+SERVICO="criar_variantes_textuais"
 NOME="Criador de Conteúdo de Marketing"
 ID="Marketron.criador-marketing"
 COR="#C084FC"
@@ -20,16 +23,20 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
     p.add_argument("--entrada",type=Path)
+    argumentos(p)
     a=p.parse_args()
-    if a.autoteste or a.entrada:
-        print(json.dumps(processar(EXEMPLO if a.autoteste else a.entrada.read_text(encoding="utf-8")),ensure_ascii=False))
-        return
+    if a.autoteste:
+        print(json.dumps(processar(EXEMPLO),ensure_ascii=False));return
+    if comando_rede(a,NAMESPACE):return
+    if a.entrada:
+        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,a.entrada.read_text(encoding="utf-8"),"externa",a.chamada_id)
+        print(json.dumps({**r,"experiencia_id":eid},ensure_ascii=False));return
     import tkinter as tk
     from tkinter import ttk,messagebox
     if os.name=="nt":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ID)
-    root=tk.Tk();root.title(NOME+" — 0.1.0");root.geometry("950x730");root.minsize(680,540);root.configure(bg="#0A1428")
+    root=tk.Tk();root.title(NOME+" — 0.2.0");root.geometry("950x730");root.minsize(680,540);root.configure(bg="#0A1428")
     base=Path(__file__).resolve().parent.parent/"identidade_visual"
     logo=tk.PhotoImage(file=str(base/"logo.png"));root.iconphoto(True,logo)
     if os.name=="nt":root.iconbitmap(str(base/"app.ico"))
@@ -43,8 +50,11 @@ def main():
         modo.set(True);entrada.delete("1.0","end");entrada.insert("1.0",EXEMPLO)
     def executar():
         try:
-            e=entrada.get("1.0","end-1c");r=processar(e)
-            if not modo.get():
+            e=entrada.get("1.0","end-1c")
+            if modo.get():r=processar(e)
+            else:
+                r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,e)
+                r={**r,"experiencia_id":eid}
                 registrar(Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/ID/"dados.sqlite",e,r)
             saida.configure(state="normal");saida.delete("1.0","end");saida.insert("1.0",json.dumps(r,ensure_ascii=False,indent=2));saida.configure(state="disabled")
         except Exception as e:messagebox.showerror("Entrada inválida",str(e))
