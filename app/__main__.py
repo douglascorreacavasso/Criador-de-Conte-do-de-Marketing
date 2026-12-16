@@ -1,0 +1,54 @@
+import json, sqlite3, os
+from pathlib import Path
+from datetime import datetime, timezone
+from .motor import processar
+NOME="Criador de Conteúdo de Marketing"
+ID="Marketron.criador-marketing"
+COR="#C084FC"
+EXEMPLO='{"produto":"Copo","fato":"Capacidade de 300 ml","cta":"Conheça o produto"}'
+
+def registrar(banco, entrada, resultado):
+    banco=Path(banco)
+    banco.parent.mkdir(parents=True,exist_ok=True)
+    with sqlite3.connect(banco) as con:
+        con.execute("CREATE TABLE IF NOT EXISTS execucoes(id INTEGER PRIMARY KEY, criado_em TEXT, entrada TEXT, resultado TEXT)")
+        con.execute("INSERT INTO execucoes(criado_em,entrada,resultado) VALUES (?,?,?)",(datetime.now(timezone.utc).isoformat(),entrada,json.dumps(resultado,ensure_ascii=False)))
+
+def main():
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument("--autoteste",action="store_true")
+    p.add_argument("--entrada",type=Path)
+    a=p.parse_args()
+    if a.autoteste or a.entrada:
+        print(json.dumps(processar(EXEMPLO if a.autoteste else a.entrada.read_text(encoding="utf-8")),ensure_ascii=False))
+        return
+    import tkinter as tk
+    from tkinter import ttk,messagebox
+    if os.name=="nt":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ID)
+    root=tk.Tk();root.title(NOME+" — 0.1.0");root.geometry("950x730");root.minsize(680,540);root.configure(bg="#0A1428")
+    base=Path(__file__).resolve().parent.parent/"identidade_visual"
+    logo=tk.PhotoImage(file=str(base/"logo.png"));root.iconphoto(True,logo)
+    if os.name=="nt":root.iconbitmap(str(base/"app.ico"))
+    tk.Label(root,text=NOME,font=("Segoe UI",22,"bold"),bg="#0A1428",fg=COR).pack(pady=18)
+    tk.Label(root,text="JSON: produto, fato confirmado e chamada (cta).",bg="#0A1428",fg="white").pack()
+    entrada=tk.Text(root,height=8,bg="#162740",fg="white",insertbackground="white",wrap="word");entrada.pack(fill="x",padx=22,pady=10)
+    barra=ttk.Frame(root);barra.pack(fill="x",padx=22)
+    modo=tk.BooleanVar(value=True)
+    saida=tk.Text(root,bg="#162740",fg="white",state="disabled",wrap="word")
+    def exemplo():
+        modo.set(True);entrada.delete("1.0","end");entrada.insert("1.0",EXEMPLO)
+    def executar():
+        try:
+            e=entrada.get("1.0","end-1c");r=processar(e)
+            if not modo.get():
+                registrar(Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/ID/"dados.sqlite",e,r)
+            saida.configure(state="normal");saida.delete("1.0","end");saida.insert("1.0",json.dumps(r,ensure_ascii=False,indent=2));saida.configure(state="disabled")
+        except Exception as e:messagebox.showerror("Entrada inválida",str(e))
+    ttk.Button(barra,text="Exemplo — Modo Aula",command=exemplo).pack(side="left")
+    ttk.Button(barra,text="Criar propostas textuais",command=executar).pack(side="left",padx=8)
+    ttk.Checkbutton(barra,text="Modo Aula (sem histórico)",variable=modo).pack(side="left")
+    saida.pack(fill="both",expand=True,padx=22,pady=14);exemplo();root.mainloop()
+if __name__=="__main__":main()
