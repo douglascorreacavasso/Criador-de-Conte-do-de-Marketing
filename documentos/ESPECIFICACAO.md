@@ -74,3 +74,10 @@ Abrir projeto, mover camada, desfazer, salvar e reabrir; checar pixel/dimensão 
 
 ## Identidade visual e distribuição
 Nome de repositório recomendado: `Criador-de-Conteudo-de-Marketing`. Nome de aplicativo: **Criador de Conteúdo de Marketing**. Identidade gráfica: quadro de imagem, lápis e brilho, representando composição criativa. Paleta principal #C084FC, destaque #F0ABFC, fundo azul-noite. Ícone vetorial original em [identidade/criador-marketing/icone.svg](identidade/criador-marketing/icone.svg); formatos de distribuição e vínculo ao programa definidos em ESTRUTURA-REPOSITORIOS.md. A marca e os nomes finais ficam sujeitos à aprovação do autor.
+
+## Revisão V1.2 — posicionamento de controles e integração opcional FOTON
+Repositório real: https://github.com/douglascorreacavasso/Criador-de-Conte-do-de-Marketing. Fundação V0.1 existente; layout abaixo é alvo de desenvolvimento, não captura real.
+
+Barra superior Novo, Abrir, Importar briefing, Salvar, Desfazer, Refazer, Prévia, Exportar; esquerda ativos e ferramentas; centro canvas e abas texto/imagem/carrossel/vídeo/áudio; direita camadas, propriedades, perfis, efeitos; rodapé timeline, histórico e progresso. Botão Abrir no FOTON / Aplicar receita FOTON no painel de efeitos, se instalado; versão e hash de origem/saída, retorno não destrutivo. Sem FOTON, manter editor interno. Grafo local de ativos, receitas, revisões e avaliações; aprender apenas de experiências registradas.
+
+O editor FOTON não substitui a responsabilidade do especialista. Para aprendizado, aproveitar princípios de grafo ponderado do LAB_Arch-Neural-v15, com adaptador próprio e histórico privado; não importar memória de conversas ou executar código arbitrário. O aprendizado precisa de evidência, validação, versão e rollback. Ícone da aplicação permanece próprio. Nenhuma integração automaticamente operacional nesta revisão.
