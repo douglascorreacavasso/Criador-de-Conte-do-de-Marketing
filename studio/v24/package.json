@@ -1,0 +1,14 @@
+{
+  "name": "prisma-criativo-v24",
+  "private": true,
+  "version": "2.4.0",
+  "scripts": {
+    "build": "esbuild editor.js --bundle --platform=browser --format=iife --outfile=bundle.js --legal-comments=eof"
+  },
+  "dependencies": {
+    "fabric": "6.7.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
