@@ -1,9 +1,11 @@
 import json
+from .briefing import criar
 
 def processar(texto):
     d=json.loads(texto)
     if not isinstance(d,dict):
         raise ValueError("Informe um objeto JSON.")
+    if d.get("tipo")=="criar_de_receita":return criar(d)
     campos={}
     for k in ("produto","fato","cta"):
         v=d.get(k)
