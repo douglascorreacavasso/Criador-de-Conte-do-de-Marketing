@@ -1,11 +1,29 @@
 """Render CreativeVideo.v1 offline via installed FFmpeg; no external calls."""
-import argparse, base64, json, pathlib, shutil, subprocess, tempfile, struct, os
+import argparse, base64, json, pathlib, shutil, subprocess, tempfile, struct, os, wave
 
 def render(source, output, audio=None):
     source, output = pathlib.Path(source), pathlib.Path(output)
     if output.suffix.lower() != '.mp4' or output.exists(): raise ValueError('Saída deve ser MP4 inexistente.')
     if source.stat().st_size > 150*1024*1024: raise ValueError('Roteiro maior que 150 MiB.')
     p=json.loads(source.read_text(encoding='utf-8-sig'))
+    if p.get('schema') == 'CreativeVideo.v2':
+        if audio is not None: raise ValueError('V2 já contém mix; não combine com --audio.')
+        prefix = 'data:audio/wav;base64,'
+        data = p.get('audioMix')
+        if not isinstance(data, str) or not data.startswith(prefix) or len(data)>40_000_000:
+            raise ValueError('Mix WAV inválido ou acima do limite.')
+        raw = base64.b64decode(data[len(prefix):], validate=True)
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td); mix=root/'mix.wav'; mix.write_bytes(raw)
+            with wave.open(str(mix), 'rb') as wv:
+                if (wv.getnchannels(),wv.getsampwidth(),wv.getframerate()) != (2,2,24000):
+                    raise ValueError('Mix deve ser PCM estéreo 24 kHz/16-bit.')
+                expected=sum(s['duration'] for s in p['scenes'])*24000
+                if wv.getnframes()!=expected or len(wv.readframes(expected))!=expected*4:
+                    raise ValueError('Duração ou integridade do mix incompatível.')
+            p['schema']='CreativeVideo.v1'; p.pop('audioMix'); p.pop('audioInfo',None)
+            roteiro=root/'roteiro.json'; roteiro.write_text(json.dumps(p),encoding='utf-8')
+            info=render(roteiro,output,mix);info['schema']='CreativeVideo.v2';return info
     if p.get('schema')!='CreativeVideo.v1': raise ValueError('Esquema incompatível.')
     w,h=p['width'],p['height']; scenes=p['scenes']
     if (w,h) not in [(1080,1080),(1080,1350),(1080,1920),(1920,1080)] or not 1<=len(scenes)<=20: raise ValueError('Formato ou número de cenas inválido.')
