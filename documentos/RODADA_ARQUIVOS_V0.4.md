@@ -1,0 +1,2 @@
+# V0.4 — importação e exportação pela janela
+Botões Importar arquivo e Exportar CreativePack. UTF-8/BOM, limite de 8 MiB, sem sobrescrita. Exportação exige entrada idêntica à execução real; modo aula não exporta pacote de campanha. O modo simples continua funcional. Entrada estruturada ainda é JSON, telas especializadas e homologação visual pendentes. CLI usa leitor limitado. Dois testes de arquivo/sessão adicionados.

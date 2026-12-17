@@ -3,6 +3,7 @@ import json, sqlite3, os
 from pathlib import Path
 from datetime import datetime, timezone
 from .motor import processar
+from .arquivos import ler_entrada, exportar_resultado, ResultadoSessao
 from .experiencia import rede_local, argumentos, comando_rede
 NAMESPACE="criador-marketing"
 SERVICO="criar_variantes_textuais"
@@ -29,14 +30,14 @@ def main():
         print(json.dumps(processar(EXEMPLO),ensure_ascii=False));return
     if comando_rede(a,NAMESPACE):return
     if a.entrada:
-        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,a.entrada.read_text(encoding="utf-8"),"externa",a.chamada_id)
+        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,ler_entrada(a.entrada),"externa",a.chamada_id)
         print(json.dumps({**r,"experiencia_id":eid},ensure_ascii=False));return
     import tkinter as tk
-    from tkinter import ttk,messagebox
+    from tkinter import ttk,messagebox,filedialog
     if os.name=="nt":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(ID)
-    root=tk.Tk();root.title(NOME+" — 0.2.0");root.geometry("950x730");root.minsize(680,540);root.configure(bg="#0A1428")
+    root=tk.Tk();root.title(NOME+" — 0.4.0");root.geometry("950x730");root.minsize(680,540);root.configure(bg="#0A1428")
     base=Path(__file__).resolve().parent.parent/"identidade_visual"
     logo=tk.PhotoImage(file=str(base/"logo.png"));root.iconphoto(True,logo)
     if os.name=="nt":root.iconbitmap(str(base/"app.ico"))
@@ -46,9 +47,31 @@ def main():
     barra=ttk.Frame(root);barra.pack(fill="x",padx=22)
     modo=tk.BooleanVar(value=True)
     saida=tk.Text(root,bg="#162740",fg="white",state="disabled",wrap="word")
+    sessao=ResultadoSessao()
+    def limpar_saida():
+        sessao.limpar()
+        saida.configure(state="normal");saida.delete("1.0","end");saida.configure(state="disabled")
+    def importar():
+        path=filedialog.askopenfilename(title="Importar entrada",filetypes=[("JSON ou texto","*.json *.txt"),("Todos","*.*")])
+        if not path:return
+        try:
+            raw=ler_entrada(path);limpar_saida()
+            entrada.delete("1.0","end");entrada.insert("1.0",raw)
+            messagebox.showinfo("Importado","Confira a entrada e desmarque Modo Aula para registrar e exportar o resultado real.")
+        except Exception as exc:messagebox.showerror("Importação",str(exc))
+    def exportar():
+        try:
+            r=sessao.obter(entrada.get("1.0","end-1c"),modo.get())
+            if r.get("tipo")!="CreativePack":raise ValueError("Use a entrada estruturada que produz CreativePack.")
+            path=filedialog.asksaveasfilename(initialfile="creative.json",defaultextension=".json",filetypes=[("JSON","*.json")])
+            if path:
+                exportar_resultado(path,r);messagebox.showinfo("Exportação","Pacote salvo. Importe no Marketron.")
+        except Exception as exc:messagebox.showerror("Exportação",str(exc))
+
     def exemplo():
-        modo.set(True);entrada.delete("1.0","end");entrada.insert("1.0",EXEMPLO)
+        modo.set(True);limpar_saida();entrada.delete("1.0","end");entrada.insert("1.0",EXEMPLO)
     def executar():
+        limpar_saida()
         try:
             e=entrada.get("1.0","end-1c")
             if modo.get():r=processar(e)
@@ -56,10 +79,14 @@ def main():
                 r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,e)
                 r={**r,"experiencia_id":eid}
                 registrar(Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/ID/"dados.sqlite",e,r)
+            sessao.guardar(e,r,modo.get())
             saida.configure(state="normal");saida.delete("1.0","end");saida.insert("1.0",json.dumps(r,ensure_ascii=False,indent=2));saida.configure(state="disabled")
         except Exception as e:messagebox.showerror("Entrada inválida",str(e))
     ttk.Button(barra,text="Exemplo — Modo Aula",command=exemplo).pack(side="left")
     ttk.Button(barra,text="Criar propostas textuais",command=executar).pack(side="left",padx=8)
     ttk.Checkbutton(barra,text="Modo Aula (sem histórico)",variable=modo).pack(side="left")
+    arquivos=ttk.Frame(root);arquivos.pack(fill="x",padx=22,pady=(0,8))
+    ttk.Button(arquivos,text="Importar arquivo",command=importar).pack(side="left")
+    ttk.Button(arquivos,text="Exportar CreativePack",command=exportar).pack(side="left",padx=8)
     saida.pack(fill="both",expand=True,padx=22,pady=14);exemplo();root.mainloop()
 if __name__=="__main__":main()
