@@ -1,0 +1,20 @@
+name: Estúdio multimídia
+on: [push, pull_request]
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python studio/testar_multipista.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-v22-evidencias
+          path: studio/evidencias/v22/
