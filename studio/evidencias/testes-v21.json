@@ -1,0 +1,15 @@
+{
+  "passed": [
+    "filtro altera pixels sem alterar original",
+    "restauração exata",
+    "undo ajuste",
+    "redo ajuste",
+    "ordem e duração",
+    "prévia percorre duas cenas",
+    "roteiro exportado com imagens diferentes",
+    "salvar/reabrir inclui filtros e durações",
+    "PNG exportado",
+    "sem erros JS"
+  ],
+  "errors": []
+}

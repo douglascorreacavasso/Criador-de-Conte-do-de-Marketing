@@ -8,3 +8,7 @@ Chamadas reais da bancada e CLI `python -m app --entrada arquivo.json --chamada-
 ## Rodada V5 — prova de integração
 Render de storyboard MP4 por MoviePy/FFmpeg, fotos, clipes e trilha opcional. Teste de decodificação de duas cenas; timeline interativa e integração de áudio ainda pendentes.
 Executar: `python -m app.video_v3 --help`. Instalar dependências de desenvolvimento conforme requirements.txt. Arquitetura: [V4 combinada](documentos/ARQUITETURA-COMBINADA-V4-20261217.md). Testes em CI vinculados ao commit; não homologação. Sem alteração da entrada legada, sem release ou instalador novo.
+
+## Estúdio multimídia V2.1 — protótipo local
+Abra [studio/estudio.html](studio/estudio.html) no navegador após clonar ou baixar o código. O editor de design, fotografia não destrutiva e storyboard de vídeo convivem com a aplicação Python anterior. Para renderização MP4, use `python studio/render_video.py roteiro-video.json campanha.mp4` (FFmpeg e FFprobe instalados). [Manual](studio/README.md) · [Pesquisa e fusão](documentos/FUSAO-OPEN-SOURCE-V2.md) · [Arquitetura ampliada](documentos/ARQUITETURA-ESTUDIO-V2.md).
+Não é release ou instalador aprovado. Não há fusão de código externo nem integração operacional com os demais especialistas; não publicar campanhas a partir do CreativePack experimental.
