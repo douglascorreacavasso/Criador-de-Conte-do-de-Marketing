@@ -8,7 +8,8 @@ import tempfile
 import wave
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from render_video import render
+from .render_video import render
+from .creativepack import build, verify
 
 ROOT = Path(__file__).resolve().parent
 
@@ -108,6 +109,13 @@ def main():
         info=render(roteiro,video)
         assert info["audio"] and info["seconds"]>=2.99 and info["seconds"]<=3.15 and info["codec"]=="h264"
         passed.append("roteiro V2 renderizado em MP4 com áudio")
+        archive=evidence/"campanha-revisao.zip"
+        if archive.exists(): archive.unlink()
+        manifest=build(project,roteiro,archive,video=True)
+        assert verify(archive)==manifest
+        assert {f["path"] for f in manifest["files"]}=={"project/projeto.json","media/peca-01.png","media/peca-02.png","media/mix.wav","media/video.mp4"}
+        assert manifest["approval_state"]=="not_reviewed" and not manifest["published"]
+        passed.append("pacote ZIP multimídia completo verificado, em rascunho")
         # Verificar falhas sem deixar arquivo de saída.
         pack["scenes"][1]["duration"]=3
         invalid=tmp/"invalido.json";invalid.write_text(json.dumps(pack),encoding="utf-8")

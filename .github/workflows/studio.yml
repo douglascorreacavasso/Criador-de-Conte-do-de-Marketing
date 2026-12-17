@@ -10,9 +10,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: python -m pip install playwright==1.51.0
+      - run: python -m pip install playwright==1.51.0 -r requirements.txt
       - run: python -m playwright install --with-deps chromium
-      - run: python studio/testar_multipista.py
+      - run: python -m studio.testar_multipista
       - uses: actions/upload-artifact@v4
         if: always()
         with:
