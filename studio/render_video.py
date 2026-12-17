@@ -12,6 +12,9 @@ def render(source, output, audio=None):
         data = p.get('audioMix')
         if not isinstance(data, str) or not data.startswith(prefix) or len(data)>40_000_000:
             raise ValueError('Mix WAV inválido ou acima do limite.')
+        scenes=p.get('scenes')
+        if not isinstance(scenes,list) or not 1<=len(scenes)<=20 or any(not isinstance(s,dict) or type(s.get('duration')) is not int or not 1<=s['duration']<=15 for s in scenes):
+            raise ValueError('Cenas ou duração inválidas.')
         raw = base64.b64decode(data[len(prefix):], validate=True)
         with tempfile.TemporaryDirectory() as td:
             root=pathlib.Path(td); mix=root/'mix.wav'; mix.write_bytes(raw)
