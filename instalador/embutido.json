@@ -1,0 +1,15 @@
+{
+  "entrada": "app/__main__.py",
+  "modulo": "app",
+  "pasta_trabalho": ".",
+  "janela": true,
+  "incluir": [
+    "app",
+    "identidade_visual"
+  ],
+  "importar": [
+    "tkinter"
+  ],
+  "icone": "identidade_visual/app.ico",
+  "nome_dados": "CriadorMarketing"
+}

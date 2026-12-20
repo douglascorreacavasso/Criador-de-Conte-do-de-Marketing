@@ -1,0 +1,15 @@
+{
+  "app_id": "DouglasCorreaCavasso.CriadorMarketing",
+  "nome": "Criador de Marketing",
+  "versao": "0.1.0",
+  "modo": "pronto",
+  "executavel": "Criador-de-Marketing.exe",
+  "pronto": {
+    "comando": "./instalador/build_embutido.ps1",
+    "pasta_saida": "dist/Criador-de-Marketing"
+  },
+  "icone": "identidade_visual/app.ico",
+  "teste_fumaca": {
+    "espera_segundos": 20
+  }
+}
