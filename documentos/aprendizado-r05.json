@@ -1,0 +1,374 @@
+{
+  "treino": 18,
+  "reserva": 18,
+  "experiencias": 54,
+  "arestas": 117,
+  "abstencoes": 12,
+  "top1Nativo": 12,
+  "top1Candidato": 18,
+  "top1RegraContextoInformado": 18,
+  "penalidadeEditoraNativa": 333,
+  "penalidadeEditoraCand": 333,
+  "rows": [
+    {
+      "perfil": "cartao_curto",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 65,
+        "demonstracao": 54,
+        "educativo": 63
+      }
+    },
+    {
+      "perfil": "guia_tecnico",
+      "cand": [
+        "educativo",
+        "demonstracao",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "educativo",
+      "absteve": false,
+      "custos": {
+        "faq": 0,
+        "demonstracao": 0,
+        "educativo": 0
+      }
+    },
+    {
+      "perfil": "ficha",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 47,
+        "demonstracao": 36,
+        "educativo": 45
+      }
+    },
+    {
+      "perfil": "cartao_curto",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 15,
+        "demonstracao": 4,
+        "educativo": 13
+      }
+    },
+    {
+      "perfil": "guia_tecnico",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 28,
+        "demonstracao": 17,
+        "educativo": 26
+      }
+    },
+    {
+      "perfil": "ficha",
+      "cand": [
+        "faq",
+        "demonstracao",
+        "educativo"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "faq",
+      "absteve": false,
+      "custos": {
+        "faq": 0,
+        "demonstracao": 0,
+        "educativo": 0
+      }
+    },
+    {
+      "perfil": "cartao_curto",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 65,
+        "demonstracao": 54,
+        "educativo": 63
+      }
+    },
+    {
+      "perfil": "guia_tecnico",
+      "cand": [
+        "educativo",
+        "demonstracao",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "educativo",
+      "absteve": false,
+      "custos": {
+        "faq": 0,
+        "demonstracao": 0,
+        "educativo": 0
+      }
+    },
+    {
+      "perfil": "ficha",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 47,
+        "demonstracao": 36,
+        "educativo": 45
+      }
+    },
+    {
+      "perfil": "cartao_curto",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 15,
+        "demonstracao": 4,
+        "educativo": 13
+      }
+    },
+    {
+      "perfil": "guia_tecnico",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 28,
+        "demonstracao": 17,
+        "educativo": 26
+      }
+    },
+    {
+      "perfil": "ficha",
+      "cand": [
+        "faq",
+        "demonstracao",
+        "educativo"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "faq",
+      "absteve": false,
+      "custos": {
+        "faq": 0,
+        "demonstracao": 0,
+        "educativo": 0
+      }
+    },
+    {
+      "perfil": "cartao_curto",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 65,
+        "demonstracao": 54,
+        "educativo": 63
+      }
+    },
+    {
+      "perfil": "guia_tecnico",
+      "cand": [
+        "educativo",
+        "demonstracao",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "educativo",
+      "absteve": false,
+      "custos": {
+        "faq": 0,
+        "demonstracao": 0,
+        "educativo": 0
+      }
+    },
+    {
+      "perfil": "ficha",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 47,
+        "demonstracao": 36,
+        "educativo": 45
+      }
+    },
+    {
+      "perfil": "cartao_curto",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 15,
+        "demonstracao": 4,
+        "educativo": 13
+      }
+    },
+    {
+      "perfil": "guia_tecnico",
+      "cand": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "demonstracao",
+      "absteve": true,
+      "custos": {
+        "faq": 28,
+        "demonstracao": 17,
+        "educativo": 26
+      }
+    },
+    {
+      "perfil": "ficha",
+      "cand": [
+        "faq",
+        "demonstracao",
+        "educativo"
+      ],
+      "base": [
+        "demonstracao",
+        "educativo",
+        "faq"
+      ],
+      "alvo": "faq",
+      "absteve": false,
+      "custos": {
+        "faq": 0,
+        "demonstracao": 0,
+        "educativo": 0
+      }
+    }
+  ]
+}
