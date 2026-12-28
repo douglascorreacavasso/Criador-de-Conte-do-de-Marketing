@@ -1,7 +1,7 @@
 {
   "app_id": "DouglasCorreaCavasso.CriadorMarketing",
   "nome": "Criador de Marketing",
-  "versao": "0.1.0",
+  "versao": "0.4.1",
   "modo": "pronto",
   "executavel": "Criador-de-Marketing.exe",
   "pronto": {

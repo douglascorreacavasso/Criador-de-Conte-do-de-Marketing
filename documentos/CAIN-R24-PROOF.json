@@ -1,0 +1,31 @@
+{
+  "scope": "synthetic local CLI pipeline, no network or external campaigns",
+  "checks": [
+    {
+      "kind": "PESQUISADOR",
+      "native_cli": true,
+      "pack_integrity": true,
+      "host_DB_bytes_unchanged_after_cain_feedback": true,
+      "restart_via_independent_CLI": true,
+      "proposal_count": 3,
+      "host_graph_preserved": true,
+      "CAIN_graph_feedback": true
+    },
+    {
+      "kind": "CRIADOR",
+      "native_cli": true,
+      "pack_integrity": true,
+      "host_DB_bytes_unchanged_after_cain_feedback": true,
+      "restart_via_independent_CLI": true,
+      "proposal_count": 1,
+      "host_graph_preserved": true,
+      "CAIN_graph_feedback": true
+    }
+  ],
+  "tests": {
+    "PESQUISADOR": 16,
+    "CRIADOR": 15
+  },
+  "autoteste_both": true,
+  "installations_found": false
+}
