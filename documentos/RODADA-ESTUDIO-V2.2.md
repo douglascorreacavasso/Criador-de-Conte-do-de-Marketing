@@ -1,0 +1,7 @@
+# Rodada V2.2 — mixer multipista local
+17/12/2026. Autor: Douglas Corrêa Cavasso.
+Baseline V2.1 c314154df468: CI de núcleo Linux/Windows concluída com sucesso (50090088978 e 50089992470). A CI antiga não executava a interface.
+Entregue na branch desenvolvimento/estudio-v2-1-20261217: studio/audio.js, bancada Áudio, importação WAV PCM até seis faixas, ganho, recorte, posição, mute, onda, escuta e exportação de mix estéreo PCM 16-bit 24 kHz. Limite de 12 MiB de fontes e 300 s de composição, persistência JSON, normalização de pico condicional e preservação dos originais. Roteiro CreativeVideo.v2 inclui mix; renderizador FFmpeg mantém V1, valida duração e formato e não sobrescreve arquivo existente.
+Ensaio de regressão studio/testar_multipista.py: fotografia, cenas, duas faixas sintéticas, níveis e silêncio, mute, persistência, MP4, rejeição de duração incompatível e erros JS. Workflow studio.yml gera captura, WAV e MP4 de demonstração quando o ensaio passa.
+Primeira execução 50114384681 falhou na instalação do navegador, antes dos testes: ubuntu-latest mudou para 26.04, incompatível com Playwright 1.51. Corrigida a seleção do runner para ubuntu-24.04. Não contabilizar a primeira execução como teste aprovado.
+Limites: preview de cenas ainda silencioso, sem timeline de clipes de vídeo completa, sem FOTON/ORFEU/MLT/VID&A, sem fusão de código externo, sem CreativePack aprovado e sem instalador Windows. WAV de teste não é música real. Main e PR #1 em rascunho preservados. Aguardar confirmação de CI antes de homologar qualquer parte nova.

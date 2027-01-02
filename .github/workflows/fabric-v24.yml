@@ -1,0 +1,43 @@
+name: Editor Fabric V2.4
+on: [push, pull_request]
+jobs:
+  editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build e auditoria da dependência
+        working-directory: studio/v24
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts
+          npm run build
+          mkdir -p vendor/fabric
+          cp node_modules/fabric/LICENSE vendor/fabric/LICENSE
+          node -p "JSON.stringify(require('./node_modules/fabric/package.json').version)"
+          sha256sum bundle.js > bundle.sha256
+      - run: python -m pip install playwright==1.51.0 Pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python studio/testar_v24.py
+      - name: Empacotar distribuição offline
+        if: success()
+        run: |
+          mkdir -p dist/studio/v24
+          cp studio/v24/{index.html,bundle.js,bundle.sha256,README.md,package-lock.json} dist/studio/v24/
+          cp -r studio/v24/vendor dist/studio/v24/
+          cp studio/{estudio.html,audio.js,icone.svg,icone.png,render_video.py,README.md,__init__.py,creativepack.py} dist/studio/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prisma-v24-evidencias
+          path: studio/evidencias/v24/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: prisma-v24-offline
+          path: dist/
